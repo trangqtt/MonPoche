@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dán — Kết toán</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .sum { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
+  .sum th, .sum td { padding: var(--space-2) var(--space-1); text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+  .sum thead th { border-top: 0; font-size: 12px; color: var(--muted); }
+  .sum th[scope="row"], .sum thead th:first-child { text-align: left; font-weight: 700; white-space: normal; }
+  .sum td { font-weight: 700; }
+  .sum tfoot th, .sum tfoot td { font-weight: 800; }
+  .xfer-head { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+  .xfer-head .arrow { color: var(--muted); }
+  .bank { margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; }
+  .bank dt { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .bank dd { margin: 0 0 var(--space-2); font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-2); border-radius: 6px; border: 1px solid var(--muted); font-size: 12px; font-weight: 700; color: var(--ink); background: var(--white); }
+  .tag-sub { border-style: dashed; }
+  .pay { border-top: 1px dashed var(--line); padding-top: var(--space-4); }
+  .progress { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .progress > span { display: block; height: 100%; background: var(--green); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="state" data-state="nguoi-tra">
+  <h2 class="state-title">Trạng thái: người trả (Minh)</h2>
+  <div class="stack-lg">
+    <div class="card-total stack">
+      <div class="row-between"><h1 class="h2">Kết toán · Đà Lạt 3 ngày</h1><span class="badge badge-muted badge-hollow">Đã khoá</span></div>
+      <div class="money-lg">4.800.000đ</div>
+      <p class="muted small">Tổng chi · 4 người · 2 khoản chuyển</p>
+    </div>
+
+    <div class="banner-warn">Bạn cần chuyển 1.200.000đ cho Nam.</div>
+
+    <div class="card stack">
+      <h2 class="h2">Ai đã trả, ai nợ</h2>
+      <table class="sum">
+        <thead><tr><th scope="col">Người</th><th scope="col">Đã trả</th><th scope="col">Phần chia</th><th scope="col">Số dư ròng</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nam <span class="muted small">chủ trip</span></th><td>2.400.000đ</td><td>1.200.000đ</td><td class="pos">+1.200.000đ</td></tr>
+          <tr><th scope="row">An</th><td>1.600.000đ</td><td>1.200.000đ</td><td class="pos">+400.000đ</td></tr>
+          <tr><th scope="row">Linh</th><td>800.000đ</td><td>1.200.000đ</td><td class="neg">−400.000đ</td></tr>
+          <tr><th scope="row">Minh</th><td>0đ</td><td>1.200.000đ</td><td class="neg">−1.200.000đ</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Tổng</th><td>4.800.000đ</td><td>4.800.000đ</td><td>0đ</td></tr></tfoot>
+      </table>
+      <p class="muted small">Dương là được nhận, âm là cần trả. Phần chia đã làm tròn xuống tới đồng một lần khi kết toán; phần dư (luôn nhỏ hơn số thành viên, tính bằng đồng) do chủ trip Nam chịu.</p>
+    </div>
+
+    <div class="stack">
+      <h2 class="h2">Danh sách chuyển</h2>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div class="xfer-head"><strong>Minh</strong><span class="arrow" aria-hidden="true">→</span><strong>Nam</strong></div>
+          <span class="badge badge-warn">Chờ</span>
+        </div>
+        <div class="money-lg">1.200.000đ</div>
+        <div class="pay stack">
+          <svg class="qr" viewBox="0 0 100 100" role="img" aria-label="Ô giữ chỗ cho mã VietQR"><rect width="100" height="100" fill="#fff"/><g fill="#242d29"><path d="M6 6h28v28H6z"/><path d="M66 6h28v28H66z"/><path d="M6 66h28v28H6z"/></g><g fill="#fff"><path d="M12 12h16v16H12z"/><path d="M72 12h16v16H72z"/><path d="M12 72h16v16H12z"/></g><g fill="#242d29"><path d="M17 17h6v6h-6zM77 17h6v6h-6zM17 77h6v6h-6z"/><path d="M42 8h6v6h-6zM52 14h6v6h-6zM42 24h12v6H42zM8 42h6v6H8zM20 44h10v6H20zM42 42h10v6H42zM58 48h8v6h-8zM74 42h6v12h-6zM86 46h8v6h-8zM42 58h6v10h-6zM54 62h10v6H54zM70 62h6v6h-6zM82 60h12v8H82zM44 76h10v6H44zM60 78h6v10h-6zM72 74h8v6h-8zM84 78h10v12H84zM44 88h8v6h-8z"/></g></svg>
+          <dl class="bank">
+          <dt>Ngân hàng</dt><dd>Vietcombank</dd>
+          <dt>Số tài khoản</dt><dd>0123 456 789</dd>
+          <dt>Tên chủ tài khoản</dt><dd>NGUYEN VAN NAM</dd>
+          <dt>Nội dung chuyển khoản</dt><dd>DAN DALAT MINH</dd>
+        </dl>
+          <div class="banner-warn">Trước khi chuyển, hãy đối chiếu tên chủ tài khoản NGUYEN VAN NAM trong ứng dụng ngân hàng của bạn. Dán không kiểm tra được số tài khoản.</div>
+          <p class="muted small">Chuyển khoản diễn ra ngoài Dán. Mã QR không tự chứng minh Nam đã nhận tiền.</p>
+          <button class="btn btn-primary" type="button">Báo đã chuyển</button>
+          <button class="btn btn-secondary" type="button">Gửi qua Zalo</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div class="xfer-head"><strong>Linh</strong><span class="arrow" aria-hidden="true">→</span><strong>An</strong></div>
+          <span class="badge badge-warn">Trả một phần</span>
+        </div>
+        <div class="money-lg">400.000đ</div>
+        <div class="progress" aria-hidden="true"><span style="width:37.5%"></span></div>
+        <p class="small"><span class="money">150.000đ</span> đã được An xác nhận · còn nợ <span class="money">250.000đ</span></p>
+      </div>
+    </div>
+
+    <div class="note">Ghi chú của trip: 1 báo thiếu chưa xử lý khi khoá, "Mua nước suối" ước chừng 60.000đ. Khoản này chưa nằm trong kết toán.</div>
+  </div>
+</section>
+
+<section class="state" data-state="nguoi-nhan">
+  <h2 class="state-title">Trạng thái: người nhận (Nam)</h2>
+  <div class="stack-lg">
+    <div class="card-total stack">
+      <div class="row-between"><h1 class="h2">Kết toán · Đà Lạt 3 ngày</h1><span class="badge badge-muted badge-hollow">Đã khoá</span></div>
+      <div class="money-lg">4.800.000đ</div>
+      <p class="muted small">Tổng chi · 4 người · 2 khoản chuyển</p>
+    </div>
+
+    <div class="banner-ok">Bạn được nhận 1.200.000đ từ Minh.</div>
+
+    <div class="stack">
+      <h2 class="h2">Danh sách chuyển</h2>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div class="xfer-head"><strong>Minh</strong><span class="arrow" aria-hidden="true">→</span><strong>Nam</strong></div>
+          <span class="badge badge-green">Đã báo trả</span>
+        </div>
+        <div class="money-lg">1.200.000đ</div>
+        <p class="small">Minh báo đã chuyển lúc 19:40 hôm nay. Số còn nợ chưa đổi cho tới khi bạn xác nhận.</p>
+        <p class="muted small">Hãy kiểm tra tài khoản ngân hàng của bạn trước khi xác nhận.</p>
+        <button class="btn btn-primary" type="button">Xác nhận đã nhận</button>
+        <label class="field">
+          <span class="label">Nếu chưa thấy tiền, ghi chú cho Minh</span>
+          <input class="input" type="text" placeholder="Ví dụ: chưa thấy tiền về tài khoản">
+        </label>
+        <button class="btn btn-danger" type="button">Chưa nhận được</button>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div class="xfer-head"><strong>Linh</strong><span class="arrow" aria-hidden="true">→</span><strong>An</strong></div>
+          <span class="badge badge-warn">Trả một phần</span>
+        </div>
+        <div class="money-lg">400.000đ</div>
+        <div class="progress" aria-hidden="true"><span style="width:37.5%"></span></div>
+        <p class="small"><span class="money">150.000đ</span> đã được ghi nhận · còn nợ <span class="money">250.000đ</span></p>
+      </div>
+
+      <div class="card stack">
+        <p class="muted small">Ví dụ riêng, trip "Cần Thơ cuối tuần" (Hạnh chỉ có tên, Nam là chủ trip):</p>
+        <div class="row-between">
+          <div class="xfer-head"><strong>An</strong><span class="arrow" aria-hidden="true">→</span><strong>Hạnh</strong></div>
+          <span class="badge badge-done">Đã trả</span>
+        </div>
+        <div class="money-lg">450.000đ</div>
+        <div class="row"><span class="tag tag-sub">xác nhận thay · Nam</span><span class="muted small">Hạnh chỉ có tên, nên Nam (không phải người trả) xác nhận đã nhận thay.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="state" data-state="chua-co-tai-khoan">
+  <h2 class="state-title">Trạng thái: người nhận chưa có tài khoản nhận tiền</h2>
+  <div class="stack-lg">
+    <div class="card-total stack">
+      <div class="row-between"><h1 class="h2">Kết toán · Đà Lạt 3 ngày</h1><span class="badge badge-muted badge-hollow">Đã khoá</span></div>
+      <div class="money-lg">4.800.000đ</div>
+      <p class="muted small">Tổng chi · 4 người · 2 khoản chuyển</p>
+    </div>
+
+    <div class="stack">
+      <h2 class="h2">Danh sách chuyển</h2>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div class="xfer-head"><strong>Linh</strong><span class="arrow" aria-hidden="true">→</span><strong>An</strong></div>
+          <span class="badge badge-warn">Chờ</span>
+        </div>
+        <div class="money-lg">400.000đ</div>
+        <div class="banner-warn">Chưa có thông tin chuyển khoản. An chưa nhập tài khoản nhận tiền nên chưa có mã VietQR.</div>
+        <p class="small">Bạn vẫn có thể hỏi An số tài khoản, chuyển rồi báo đã chuyển như bình thường.</p>
+        <button class="btn btn-primary" type="button">Báo đã chuyển</button>
+        <button class="btn btn-secondary" type="button">Nhắc An nhập tài khoản qua Zalo</button>
+      </div>
+
+      <div class="card-mint stack">
+        <p><strong>Dành cho An:</strong> bạn sắp nhận 400.000đ nhưng chưa có tài khoản nhận tiền.</p>
+        <a class="btn btn-secondary" href="toi.html">Nhập tài khoản nhận tiền</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="state" data-state="da-quyet-toan">
+  <h2 class="state-title">Trạng thái: đã quyết toán</h2>
+  <div class="stack-lg">
+    <div class="card-total stack">
+      <div class="row-between"><h1 class="h2">Kết toán · Đà Lạt 3 ngày</h1><span class="badge badge-done">Đã quyết toán</span></div>
+      <div class="money-lg">4.800.000đ</div>
+      <p class="muted small">Tổng chi · 4 người · 2 khoản chuyển</p>
+    </div>
+
+    <div class="banner-ok">Mọi khoản chuyển đã xong. Trip đã quyết toán.</div>
+
+    <div class="stack">
+      <h2 class="h2">Danh sách chuyển</h2>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div class="xfer-head"><strong>Minh</strong><span class="arrow" aria-hidden="true">→</span><strong>Nam</strong></div>
+          <span class="badge badge-done">Đã trả</span>
+        </div>
+        <div class="money-lg">1.200.000đ</div>
+        <p class="muted small">Nam xác nhận đã nhận lúc 20:05, 15/11.</p>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div class="xfer-head"><strong>Linh</strong><span class="arrow" aria-hidden="true">→</span><strong>An</strong></div>
+          <span class="badge badge-done">Đã trả</span>
+        </div>
+        <div class="money-lg">400.000đ</div>
+        <p class="muted small">An xác nhận đã nhận lúc 20:30, 15/11.</p>
+      </div>
+    </div>
+
+    <div class="card stack">
+      <h3 class="h3">Chú giải nhãn xác nhận</h3>
+      <div class="row"><span class="tag tag-sub">xác nhận thay · Nam</span><span class="small">Người nhận chỉ có tên, nên một thành viên có app (không phải người trả) xác nhận đã nhận thay. Tên người làm luôn được ghi.</span></div>
+      <div class="row"><span class="tag">tự xác nhận</span><span class="small">Trip không có thành viên có app nào khác, nên người trả tự xác nhận. Người nhận có thể phản đối với chủ trip.</span></div>
+    </div>
+  </div>
+</section>
+
+<nav data-bottom-nav class="bottom-nav" aria-label="Điều hướng chính">
+  <a href="chuyen-di.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Chuyến đi</a>
+  <a class="plus" href="#" aria-label="Ghi chi mới">+</a>
+  <a href="toi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Tôi</a>
+</nav>
+</div>
+</body>
+</html>

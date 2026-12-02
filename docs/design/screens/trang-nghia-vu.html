@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Dán</title>
+<style>
+  /* Trang tự chứa: máy chủ trả về một file duy nhất, không tải gì từ ngoài (AD-10). */
+  :root {
+    color-scheme: light;
+    --paper: #f5f3ed; --ink: #242d29; --muted: #657067; --green: #2e694e; --mint: #e6eee5; --line: #dedfd5; --white: #fffefa;
+    --warning: #7a4f00; --warning-bg: #fbf0d4; --danger: #b0402c; --danger-bg: #f8e4df;
+    --radius: 16px; --radius-sm: 12px;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink); background: var(--paper); font-synthesis: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); font-size: 15px; line-height: 1.45; }
+  h1, h2, h3, p, dl, dd { margin: 0; padding: 0; }
+  .page { max-width: 390px; margin: 0 auto; min-height: 100vh; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .state { padding: var(--space-4); border-bottom: 8px solid var(--line); }
+  .state-title { display: inline-block; margin-bottom: var(--space-4); padding: var(--space-1) var(--space-3); border: 1px dashed var(--muted); border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .stack > * + * { margin-top: var(--space-3); }
+  .stack-lg > * + * { margin-top: var(--space-5); }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .brand { font-size: 28px; font-weight: 800; color: var(--green); letter-spacing: -.01em; }
+  .h1 { font-size: 22px; font-weight: 800; line-height: 1.25; }
+  .h2 { font-size: 17px; font-weight: 800; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .money { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .money-lg { font-size: 36px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-5) var(--space-4); }
+  .badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .badge-warn { background: var(--warning-bg); color: var(--warning); }
+  .badge-done { background: var(--green); color: var(--white); }
+  .badge-muted { background: var(--white); color: var(--muted); border: 1px solid var(--line); }
+  .tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-2); border-radius: 6px; border: 1px solid var(--muted); font-size: 12px; font-weight: 700; background: var(--white); }
+  .banner-warn { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--warning-bg); color: var(--warning); font-weight: 700; font-size: 14px; }
+  .banner-ok { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--mint); color: var(--green); font-weight: 700; font-size: 14px; }
+  .note { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); border: 1px dashed var(--muted); font-size: 13px; color: var(--muted); background: var(--white); }
+  .qr { display: block; width: 176px; height: 176px; margin: 0 auto; padding: var(--space-2); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .bank dt { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .bank dd { margin: 0 0 var(--space-2); font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pay { border-top: 1px dashed var(--line); padding-top: var(--space-4); }
+  .center { text-align: center; }
+  .icon { width: 64px; height: 64px; margin: 0 auto var(--space-3); display: block; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="state" data-state="phai-tra">
+  <h2 class="state-title">Trạng thái: khoản phải trả</h2>
+  <div class="stack-lg">
+    <header class="row-between"><span class="brand">Dán</span><span class="muted small">Trang chỉ để xem</span></header>
+    <div class="stack">
+      <p class="muted">Xin chào Hạnh, đây là khoản của bạn trong <strong>Cần Thơ cuối tuần</strong>.</p>
+      <div class="card stack">
+        <div class="row-between"><span class="h2">Bạn trả An</span><span class="badge badge-warn">Chờ</span></div>
+        <div class="money-lg">400.000đ</div>
+        <div class="pay stack">
+          <svg class="qr" viewBox="0 0 100 100" role="img" aria-label="Ô giữ chỗ cho mã VietQR"><rect width="100" height="100" fill="#fff"/><g fill="#242d29"><path d="M6 6h28v28H6z"/><path d="M66 6h28v28H66z"/><path d="M6 66h28v28H6z"/></g><g fill="#fff"><path d="M12 12h16v16H12z"/><path d="M72 12h16v16H72z"/><path d="M12 72h16v16H12z"/></g><g fill="#242d29"><path d="M17 17h6v6h-6zM77 17h6v6h-6zM17 77h6v6h-6z"/><path d="M42 8h6v6h-6zM52 14h6v6h-6zM42 24h12v6H42zM8 42h6v6H8zM20 44h10v6H20zM42 42h10v6H42zM58 48h8v6h-8zM74 42h6v12h-6zM86 46h8v6h-8zM42 58h6v10h-6zM54 62h10v6H54zM70 62h6v6h-6zM82 60h12v8H82zM44 76h10v6H44zM60 78h6v10h-6zM72 74h8v6h-8zM84 78h10v12H84zM44 88h8v6h-8z"/></g></svg>
+          <dl class="bank">
+            <dt>Ngân hàng</dt><dd>Techcombank</dd>
+            <dt>Số tài khoản</dt><dd>1903 8800 1234</dd>
+            <dt>Tên chủ tài khoản</dt><dd>TRAN THI AN</dd>
+            <dt>Nội dung chuyển khoản</dt><dd>DAN CANTHO HANH</dd>
+          </dl>
+          <div class="banner-warn">Trước khi chuyển, hãy đối chiếu tên chủ tài khoản TRAN THI AN trong ứng dụng ngân hàng của bạn.</div>
+        </div>
+      </div>
+      <p class="note">Chuyển xong, hãy nhắn cho chủ trip để họ ghi nhận.</p>
+    </div>
+  </div>
+</section>
+
+<section class="state" data-state="duoc-nhan">
+  <h2 class="state-title">Trạng thái: khoản được nhận</h2>
+  <div class="stack-lg">
+    <header class="row-between"><span class="brand">Dán</span><span class="muted small">Trang chỉ để xem</span></header>
+    <div class="stack">
+      <p class="muted">Xin chào Hạnh, đây là khoản của bạn trong <strong>Cần Thơ cuối tuần</strong>.</p>
+      <div class="card stack">
+        <div class="row-between"><span class="h2">Bạn nhận từ Nam</span><span class="badge badge-warn">Chờ</span></div>
+        <div class="money-lg">450.000đ</div>
+        <p class="muted small">Nam chưa báo đã chuyển.</p>
+      </div>
+      <p class="note">Khi tiền về tài khoản của bạn, hãy nhắn cho chủ trip. Một thành viên dùng Dán không phải người trả (Nam là người trả, nên sẽ là An) xác nhận thay bạn.</p>
+    </div>
+  </div>
+</section>
+
+<section class="state" data-state="da-tra">
+  <h2 class="state-title">Trạng thái: khoản đã trả</h2>
+  <div class="stack-lg">
+    <header class="row-between"><span class="brand">Dán</span><span class="muted small">Trang chỉ để xem</span></header>
+    <div class="stack">
+      <p class="muted">Xin chào Hạnh, đây là khoản của bạn trong <strong>Cần Thơ cuối tuần</strong>.</p>
+      <div class="card stack">
+        <div class="row-between"><span class="h2">Bạn trả An</span><span class="badge badge-done">Đã trả</span></div>
+        <div class="money-lg">400.000đ</div>
+        <div class="banner-ok">Khoản này đã xong. Bạn không cần chuyển thêm.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="state" data-state="tu-xac-nhan">
+  <h2 class="state-title">Trạng thái: tự xác nhận</h2>
+  <div class="stack-lg">
+    <header class="row-between"><span class="brand">Dán</span><span class="muted small">Trang chỉ để xem</span></header>
+    <div class="stack">
+      <p class="muted">Xin chào Hạnh, đây là khoản của bạn trong <strong>Vũng Tàu 1 ngày</strong>.</p>
+      <div class="card stack">
+        <div class="row-between"><span class="h2">Bạn nhận từ Nam</span><span class="badge badge-done">Đã trả</span></div>
+        <div class="money-lg">450.000đ</div>
+        <div><span class="tag">tự xác nhận</span></div>
+        <p class="small">Nam tự xác nhận đã trả khoản này, vì trip không có thành viên nào khác dùng ứng dụng Dán để xác nhận thay.</p>
+      </div>
+      <div class="banner-warn">Nếu thông tin này không đúng, hãy báo ngay cho chủ trip.</div>
+    </div>
+  </div>
+</section>
+
+<section class="state" data-state="link-het-han">
+  <h2 class="state-title">Trạng thái: link hết hạn hoặc đã bị thu hồi</h2>
+  <div class="stack-lg">
+    <header class="row-between"><span class="brand">Dán</span></header>
+    <div class="card center stack">
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#e6eee5" stroke="#2e694e" stroke-width="3"/><path d="M32 18v15l9 6" fill="none" stroke="#2e694e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 class="h1">Link này không còn dùng được</h1>
+      <p class="muted">Link hết hạn 30 ngày sau khi trip quyết toán, hoặc chủ trip đã tạo link mới thay cho link này.</p>
+      <p>Hãy nhờ chủ trip gửi lại link mới qua Zalo.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

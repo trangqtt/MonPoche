@@ -1,0 +1,25 @@
+{
+  "name": "mon-poche",
+  "private": true,
+  "packageManager": "bun@1.4.0",
+  "engines": {
+    "node": ">=24",
+    "bun": ">=1.4.0"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "bun run --parallel --filter '@mon-poche/*' dev",
+    "dev:backend": "bun run --cwd backend start:dev",
+    "dev:mobile": "bun run --cwd frontend start",
+    "android": "bun run --cwd frontend android",
+    "ios": "bun run --cwd frontend ios",
+    "build": "bun run --filter '@mon-poche/*' build",
+    "typecheck": "bun run --filter '@mon-poche/*' typecheck",
+    "lint:backend": "bun run --cwd backend lint",
+    "check:design": "node docs/design/check-screens.mjs",
+    "test": "bun run --cwd backend test && bun run --cwd backend test:e2e"
+  }
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dán — Sơ đồ SRS</title>
+<style>
+  :root { --canvas:#F4F2ED; --surface:#fff; --ink:#1E1E1B; --muted:#6b6a64; --primary:#377F60; --bad:#b4483a; }
+  body { margin:0; padding:24px 16px 64px; background:var(--canvas); color:var(--ink);
+         font:15px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:1200px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  #summary { color:var(--muted); margin:0 0 20px; }
+  #summary.bad { color:var(--bad); font-weight:600; }
+  nav { background:var(--surface); border-radius:14px; padding:12px 16px; margin-bottom:24px; }
+  nav a { display:block; color:var(--primary); text-decoration:none; padding:2px 0; }
+  nav a.bad { color:var(--bad); }
+  section { background:var(--surface); border-radius:14px; padding:16px; margin-bottom:20px; }
+  section h2 { font-size:16px; margin:0 0 4px; }
+  section .kind { color:var(--muted); font-size:13px; margin-bottom:12px; }
+  .fig { overflow-x:auto; }
+  .fig svg { max-width:none; height:auto; }
+  pre.err { background:#fbeeeb; color:var(--bad); padding:12px; border-radius:10px; white-space:pre-wrap; }
+  details { margin-top:10px; color:var(--muted); font-size:13px; }
+  details pre { white-space:pre-wrap; background:var(--canvas); padding:10px; border-radius:10px; color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dán — Sơ đồ SRS</h1>
+  <p id="summary">Đang đọc <code>SRS.md</code>…</p>
+  <nav id="toc"></nav>
+  <div id="out"></div>
+</main>
+<script type="module">
+// Trang này đọc SRS.md cùng thư mục, lấy mọi khối ```mermaid và vẽ từng khối.
+// Phải mở qua HTTP (ví dụ: python3 -m http.server trong thư mục docs), không mở bằng file://.
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+
+mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: 'strict',
+  suppressErrorRendering: true,
+  theme: 'neutral',
+  er: { useMaxWidth: false },
+  sequence: { useMaxWidth: false },
+  flowchart: { useMaxWidth: false },
+});
+
+const summary = document.getElementById('summary');
+const toc = document.getElementById('toc');
+const out = document.getElementById('out');
+
+function extract(md) {
+  const lines = md.split('\n');
+  const blocks = [];
+  let heading = '(không có tiêu đề)';
+  for (let i = 0; i < lines.length; i++) {
+    const h = lines[i].match(/^#{2,4}\s+(.*)$/);
+    if (h) heading = h[1];
+    if (lines[i].trim() === '```mermaid') {
+      const start = i + 1;
+      let j = start;
+      while (j < lines.length && lines[j].trim() !== '```') j++;
+      blocks.push({ heading, line: start, code: lines.slice(start, j).join('\n') });
+      i = j;
+    }
+  }
+  return blocks;
+}
+
+// Chọn tài liệu bằng tham số ?file=, ví dụ diagrams.html?file=SAD.md. Mặc định là SRS.md.
+const requested = new URLSearchParams(location.search).get('file') || 'SRS.md';
+const FILE = /^[A-Za-z0-9._-]+\.md$/.test(requested) ? requested : 'SRS.md';
+document.querySelector('h1').textContent = 'Dán — Sơ đồ ' + FILE;
+document.title = 'Dán — Sơ đồ ' + FILE;
+
+async function main() {
+  let md;
+  try {
+    const res = await fetch(FILE, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    md = await res.text();
+  } catch (e) {
+    summary.className = 'bad';
+    summary.textContent = 'Không đọc được ' + FILE + ': ' + e.message + '. Hãy mở trang này qua HTTP.';
+    return;
+  }
+
+  const blocks = extract(md);
+  let ok = 0;
+  const failed = [];
+
+  for (let n = 0; n < blocks.length; n++) {
+    const b = blocks[n];
+    const id = 'd' + (n + 1);
+    const kind = b.code.trim().split(/\s+/)[0];
+
+    const sec = document.createElement('section');
+    sec.id = id;
+    const h2 = document.createElement('h2');
+    h2.textContent = (n + 1) + '. ' + b.heading;
+    const meta = document.createElement('div');
+    meta.className = 'kind';
+    meta.textContent = kind + ' · ' + FILE + ' dòng ' + b.line;
+    sec.append(h2, meta);
+
+    const link = document.createElement('a');
+    link.href = '#' + id;
+    link.textContent = (n + 1) + '. ' + b.heading + ' (' + kind + ')';
+
+    try {
+      const { svg } = await mermaid.render('svg' + id, b.code);
+      const fig = document.createElement('div');
+      fig.className = 'fig';
+      fig.innerHTML = svg;
+      sec.append(fig);
+      ok++;
+    } catch (e) {
+      const pre = document.createElement('pre');
+      pre.className = 'err';
+      pre.textContent = 'LỖI: ' + (e && e.message ? e.message : String(e));
+      sec.append(pre);
+      link.className = 'bad';
+      link.textContent += ' — LỖI';
+      failed.push(n + 1);
+      document.querySelectorAll('#dsvg' + id + ', #svg' + id).forEach(el => el.remove());
+    }
+
+    const det = document.createElement('details');
+    const sm = document.createElement('summary');
+    sm.textContent = 'Mã Mermaid';
+    const code = document.createElement('pre');
+    code.textContent = b.code;
+    det.append(sm, code);
+    sec.append(det);
+
+    toc.append(link);
+    out.append(sec);
+  }
+
+  summary.className = failed.length ? 'bad' : '';
+  summary.textContent = 'KẾT QUẢ: ' + ok + '/' + blocks.length + ' sơ đồ vẽ được'
+    + (failed.length ? '; lỗi ở sơ đồ số ' + failed.join(', ') : '') + '.';
+  document.body.dataset.done = '1';
+}
+
+main();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dán — Báo thiếu khoản</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .back { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; text-decoration: none; }
+  .report + .report { margin-top: var(--space-3); }
+  .reason { border-top: 1px dashed var(--line); padding-top: var(--space-3); }
+  .result-title { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="state" data-state="form-trong">
+  <h2 class="state-title">Trạng thái: form trống</h2>
+  <div class="stack-lg">
+    <div class="stack">
+      <a class="back" href="dang-kiem-tra.html">‹ Đà Lạt 3 ngày</a>
+      <h1 class="h1">Báo thiếu khoản</h1>
+      <p class="muted">Chủ trip sẽ nhận được ngay. Trip chỉ khoá khi mọi báo thiếu đã được xử lý.</p>
+    </div>
+    <div class="card stack">
+      <label class="field">
+        <span class="label">Khoản còn thiếu (bắt buộc)</span>
+        <textarea class="input" rows="3" placeholder="Ví dụ: tiền gửi xe 2 ngày"></textarea>
+        <span class="hint">Mô tả ngắn để chủ trip biết khoản nào chưa được ghi.</span>
+      </label>
+      <label class="field">
+        <span class="label">Số tiền ước chừng (không bắt buộc)</span>
+        <input class="input" type="text" inputmode="numeric" placeholder="0đ">
+      </label>
+    </div>
+    <div class="stack">
+      <button class="btn btn-primary" type="button" disabled>Gửi báo thiếu</button>
+      <p class="muted small" style="text-align:center">Nút gửi sẽ bật khi bạn đã mô tả khoản còn thiếu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="state" data-state="form-da-dien">
+  <h2 class="state-title">Trạng thái: form đã điền</h2>
+  <div class="stack-lg">
+    <div class="stack">
+      <a class="back" href="dang-kiem-tra.html">‹ Đà Lạt 3 ngày</a>
+      <h1 class="h1">Báo thiếu khoản</h1>
+      <p class="muted">Chủ trip sẽ nhận được ngay. Trip chỉ khoá khi mọi báo thiếu đã được xử lý.</p>
+    </div>
+    <div class="card stack">
+      <label class="field">
+        <span class="label">Khoản còn thiếu (bắt buộc)</span>
+        <textarea class="input" rows="3">Tiền gửi xe 2 ngày</textarea>
+        <span class="hint">Mô tả ngắn để chủ trip biết khoản nào chưa được ghi.</span>
+      </label>
+      <label class="field">
+        <span class="label">Số tiền ước chừng (không bắt buộc)</span>
+        <input class="input" type="text" inputmode="numeric" value="100.000đ">
+      </label>
+    </div>
+    <div class="stack">
+      <button class="btn btn-primary" type="button">Gửi báo thiếu</button>
+      <p class="muted small" style="text-align:center">Cần có mạng để gửi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="state" data-state="chu-trip-xu-ly">
+  <h2 class="state-title">Trạng thái: chủ trip xử lý báo thiếu (Nam)</h2>
+  <div class="stack-lg">
+    <div class="stack">
+      <a class="back" href="dang-kiem-tra.html">‹ Đà Lạt 3 ngày</a>
+      <div class="row-between"><h1 class="h1">Báo thiếu</h1><span class="badge badge-green">Đang mở</span></div>
+      <p class="muted">Xử lý từng báo thiếu bằng một trong hai cách: bổ sung khoản, hoặc từ chối kèm lý do. Người báo sẽ thấy kết quả.</p>
+    </div>
+
+    <div class="stack">
+      <div class="card stack report">
+        <div class="row-between"><span class="row"><span class="avatar avatar-b" aria-hidden="true">A</span><strong>An</strong></span><span class="badge badge-warn">Chưa xử lý</span></div>
+        <p>Tiền gửi xe 2 ngày</p>
+        <p class="muted small">Ước chừng <span class="money">100.000đ</span></p>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button">Bổ sung khoản</button>
+          <button class="btn btn-secondary" type="button">Từ chối</button>
+        </div>
+      </div>
+
+      <div class="card stack report">
+        <div class="row-between"><span class="row"><span class="avatar avatar-c" aria-hidden="true">L</span><strong>Linh</strong></span><span class="badge badge-warn">Đang từ chối</span></div>
+        <p>Vé cáp treo</p>
+        <p class="muted small">Ước chừng <span class="money">300.000đ</span></p>
+        <div class="reason stack">
+          <label class="field">
+            <span class="label">Lý do từ chối (bắt buộc)</span>
+            <textarea class="input" rows="2">Vé này công ty bao, đã trả riêng rồi.</textarea>
+          </label>
+          <div class="btn-row">
+            <button class="btn btn-danger" type="button">Xác nhận từ chối</button>
+            <button class="btn btn-secondary" type="button">Quay lại</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">Sau khi xử lý hết, gửi kiểm tra lại để bắt đầu 24 giờ mới (vòng 2/3).</div>
+  </div>
+</section>
+
+<section class="state" data-state="nguoi-bao-thay-ket-qua">
+  <h2 class="state-title">Trạng thái: người báo thấy kết quả</h2>
+  <div class="stack-lg">
+    <div class="stack">
+      <a class="back" href="dang-kiem-tra.html">‹ Đà Lạt 3 ngày</a>
+      <h1 class="h1">Báo thiếu của bạn</h1>
+    </div>
+
+    <div class="stack">
+      <div class="card stack">
+        <div class="result-title"><strong>Tiền gửi xe 2 ngày</strong><span class="badge badge-done">Đã bổ sung</span></div>
+        <p class="muted small">Ước chừng <span class="money">100.000đ</span></p>
+        <p>Nam đã ghi thành khoản <span class="money">120.000đ</span>, chia đều 4 người.</p>
+      </div>
+
+      <div class="card stack">
+        <div class="result-title"><strong>Vé cáp treo</strong><span class="badge badge-danger">Đã từ chối</span></div>
+        <p class="muted small">Ước chừng <span class="money">300.000đ</span></p>
+        <div class="banner-danger">Lý do của chủ trip: Vé này công ty bao, đã trả riêng rồi.</div>
+      </div>
+
+      <div class="card stack">
+        <div class="result-title"><strong>Mua nước suối</strong><span class="badge badge-muted badge-hollow">Chưa xử lý khi khoá</span></div>
+        <p class="muted small">Ước chừng <span class="money">60.000đ</span></p>
+        <p class="note">Trip đã khoá khi báo thiếu này chưa được xử lý. Báo thiếu được giữ làm ghi chú mà mọi thành viên xem được. Số tiền chưa nằm trong kết toán.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav data-bottom-nav class="bottom-nav" aria-label="Điều hướng chính">
+  <a href="chuyen-di.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Chuyến đi</a>
+  <a class="plus" href="#" aria-label="Ghi chi mới">+</a>
+  <a href="toi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Tôi</a>
+</nav>
+</div>
+</body>
+</html>

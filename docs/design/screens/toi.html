@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dán — Tôi</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .account dt { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .account dd { margin: 0 0 var(--space-3); font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .account { margin: 0; }
+  .check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--tap); padding: var(--space-2) 0; }
+  .check input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--green); }
+  .sheet { background: var(--white); border: 1px solid var(--line); border-radius: 24px 24px 0 0; padding: var(--space-3) var(--space-4) var(--space-4); box-shadow: 0 -4px 16px rgba(36,45,41,.08); }
+  .sheet .grip { width: 40px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto var(--space-4); }
+  .backdrop { background: rgba(36,45,41,.35); border-radius: var(--radius); padding: var(--space-6) var(--space-2) 0; }
+  .backdrop .dim { opacity: .5; padding: 0 var(--space-2) var(--space-4); }
+  .danger-zone { border-color: var(--danger); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="state" data-state="chua-co-tai-khoan-nhan-tien">
+  <h2 class="state-title">Trạng thái: chưa có tài khoản nhận tiền</h2>
+  <div class="stack-lg">
+    <header class="app-bar"><h1 class="h1">Tôi</h1></header>
+
+    <div class="card stack">
+      <h2 class="h2">Tên hiển thị</h2>
+      <label class="field">
+        <span class="label">Tên bạn bè thấy trong trip</span>
+        <input class="input" type="text" value="Nam">
+      </label>
+      <button class="btn btn-secondary" type="button">Lưu tên</button>
+    </div>
+
+    <div class="card stack">
+      <div class="row-between"><h2 class="h2">Tài khoản nhận tiền</h2><span class="badge badge-warn">Chưa có</span></div>
+      <p>Thêm tài khoản để Dán tạo mã VietQR cho người đang nợ bạn. Bạn chỉ cần nhập một lần, dùng cho mọi trip.</p>
+      <p class="muted small">Chỉ những người đang nợ bạn trong cùng trip mới thấy tài khoản này.</p>
+      <button class="btn btn-primary" type="button">Thêm tài khoản nhận tiền</button>
+    </div>
+
+    <div class="card stack danger-zone">
+      <h2 class="h2">Xoá tài khoản Dán</h2>
+      <p class="muted small">Xoá tài khoản Dán sẽ xoá cả tài khoản nhận tiền của bạn.</p>
+      <button class="btn btn-danger" type="button">Xoá tài khoản Dán</button>
+    </div>
+
+    <p class="note">Câu chữ về riêng tư trên màn này là bản nháp, chưa qua rà soát pháp lý.</p>
+  </div>
+</section>
+
+<section class="state" data-state="da-co-tai-khoan-nhan-tien">
+  <h2 class="state-title">Trạng thái: đã có tài khoản nhận tiền</h2>
+  <div class="stack-lg">
+    <header class="app-bar"><h1 class="h1">Tôi</h1></header>
+
+    <div class="card stack">
+      <h2 class="h2">Tên hiển thị</h2>
+      <label class="field">
+        <span class="label">Tên bạn bè thấy trong trip</span>
+        <input class="input" type="text" value="Nam">
+      </label>
+      <button class="btn btn-secondary" type="button">Lưu tên</button>
+    </div>
+
+    <div class="card stack">
+      <div class="row-between"><h2 class="h2">Tài khoản nhận tiền</h2><span class="badge badge-green">Đã lưu</span></div>
+      <dl class="account">
+        <dt>Ngân hàng</dt><dd>Vietcombank</dd>
+        <dt>Số tài khoản</dt><dd>•••• •••• 6789</dd>
+        <dt>Tên chủ tài khoản</dt><dd>NGUYEN VAN NAM</dd>
+      </dl>
+      <div class="btn-row">
+        <button class="btn btn-secondary" type="button">Sửa tài khoản</button>
+        <button class="btn btn-danger" type="button">Xoá tài khoản nhận tiền</button>
+      </div>
+      <p class="muted small">Khi bạn xoá, tài khoản biến mất khỏi hệ thống ngay và khỏi bản sao lưu trong vòng 30 ngày. Dán không thu hồi được mã VietQR mà người khác đã lưu hoặc chụp lại.</p>
+    </div>
+
+    <div class="card stack danger-zone">
+      <h2 class="h2">Xoá tài khoản Dán</h2>
+      <p class="muted small">Xoá tài khoản Dán sẽ xoá cả tài khoản nhận tiền của bạn, cũng với quy tắc 30 ngày ở trên.</p>
+      <button class="btn btn-danger" type="button">Xoá tài khoản Dán</button>
+    </div>
+
+    <p class="note">Câu chữ về riêng tư trên màn này là bản nháp, chưa qua rà soát pháp lý.</p>
+  </div>
+</section>
+
+<section class="state" data-state="xem-lai-truoc-khi-luu">
+  <h2 class="state-title">Trạng thái: xem lại trước khi lưu</h2>
+  <div class="backdrop">
+    <div class="dim stack">
+      <h1 class="h1">Tôi</h1>
+      <div class="card"><h2 class="h2">Tài khoản nhận tiền</h2></div>
+    </div>
+    <div class="sheet stack">
+      <div class="grip" aria-hidden="true"></div>
+      <h2 class="h2">Xem lại trước khi lưu</h2>
+      <div class="card-mint">
+        <dl class="account">
+          <dt>Ngân hàng</dt><dd>Vietcombank</dd>
+          <dt>Số tài khoản</dt><dd>0123 456 789</dd>
+          <dt>Tên chủ tài khoản</dt><dd style="margin-bottom:0">NGUYEN VAN NAM</dd>
+        </dl>
+      </div>
+      <div class="banner-warn">Dán không kiểm tra được số tài khoản có tồn tại hay tên chủ tài khoản có khớp. Hãy đọc kỹ từng số.</div>
+      <p class="small">Dán không thu hồi được mã VietQR mà người khác đã lưu hoặc chụp lại. Nếu sau này bạn xoá tài khoản, mã cũ vẫn có thể còn trên máy họ.</p>
+      <label class="check"><input type="checkbox" checked><span>Tôi đã kiểm tra: thông tin trên đúng với tài khoản của tôi.</span></label>
+      <button class="btn btn-primary" type="button">Lưu tài khoản nhận tiền</button>
+      <button class="btn btn-secondary" type="button">Quay lại sửa</button>
+      <p class="note">Câu chữ về riêng tư trên màn này là bản nháp, chưa qua rà soát pháp lý.</p>
+    </div>
+  </div>
+</section>
+
+<nav data-bottom-nav class="bottom-nav" aria-label="Điều hướng chính">
+  <a href="chuyen-di.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>Chuyến đi</a>
+  <a class="plus" href="#" aria-label="Ghi chi mới">+</a>
+  <a href="toi.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Tôi</a>
+</nav>
+</div>
+</body>
+</html>
