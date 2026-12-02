@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dán — Sơ đồ SRS</title>
+<title>MonPoche — Sơ đồ</title>
 <style>
   :root { --canvas:#F4F2ED; --surface:#fff; --ink:#1E1E1B; --muted:#6b6a64; --primary:#377F60; --bad:#b4483a; }
   body { margin:0; padding:24px 16px 64px; background:var(--canvas); color:var(--ink);
@@ -27,8 +27,8 @@
 </head>
 <body>
 <main>
-  <h1>Dán — Sơ đồ SRS</h1>
-  <p id="summary">Đang đọc <code>SRS.md</code>…</p>
+  <h1>MonPoche — Sơ đồ</h1>
+  <p id="summary">Đang đọc <code>mvp/hld.md</code>…</p>
   <nav id="toc"></nav>
   <div id="out"></div>
 </main>
@@ -69,11 +69,11 @@ function extract(md) {
   return blocks;
 }
 
-// Chọn tài liệu bằng tham số ?file=, ví dụ diagrams.html?file=SAD.md. Mặc định là SRS.md.
-const requested = new URLSearchParams(location.search).get('file') || 'SRS.md';
-const FILE = /^[A-Za-z0-9._-]+\.md$/.test(requested) ? requested : 'SRS.md';
-document.querySelector('h1').textContent = 'Dán — Sơ đồ ' + FILE;
-document.title = 'Dán — Sơ đồ ' + FILE;
+// Chọn tài liệu bằng tham số ?file=, ví dụ diagrams.html?file=mvp/hld.md. Mặc định là mvp/hld.md.
+const requested = new URLSearchParams(location.search).get('file') || 'mvp/hld.md';
+const FILE = /^(?!.*\.\.)[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*\.md$/.test(requested) ? requested : 'mvp/hld.md';
+document.querySelector('h1').textContent = 'MonPoche — Sơ đồ ' + FILE;
+document.title = 'MonPoche — Sơ đồ ' + FILE;
 
 async function main() {
   let md;
