@@ -5,15 +5,15 @@
 | Version | 0.1.0 (MVP scope) |
 | Date | 2026-12-02 |
 | Status | Draft product scope |
-| Related docs | [SRS](./SRS.md), [SAD](./SAD.md) |
+| Related docs | [SRS](../SRS.md), [SAD](../SAD.md), [Database](./database.md), [API](./api.md), [Plan](./plan.md) |
 
 ## Overview
 
 MonPoche `0.1.0` focuses on two core features: Personal expense history and peer-to-peer money sharing.
 
-MonPoche is a record-keeping and calculation app only. No money ever moves through MonPoche; all real transfers happen directly between users outside the app (aligned with C-04 and FR-F05-15 in [SRS](./SRS.md)).
+MonPoche is a record-keeping and calculation app only. No money ever moves through MonPoche; all real transfers happen directly between users outside the app (aligned with C-04 and FR-F05-15 in [SRS](../SRS.md)).
 
-This scope narrows the initial milestone compared to [SRS](./SRS.md) v0.8 (which deferred the personal calendar and included multi-user review flows and VietQR). Core financial invariants remain unchanged.
+This scope narrows the initial milestone compared to [SRS](../SRS.md) v0.8 (which deferred the personal calendar and included multi-user review flows and VietQR). Core financial invariants remain unchanged.
 
 ---
 
@@ -21,7 +21,7 @@ This scope narrows the initial milestone compared to [SRS](./SRS.md) v0.8 (which
 
 Users manually record their own expenditures and browse them by day and month.
 
-- **Manual entry:** Amount (integer minor units, no floating-point math), title, date, optional category, and optional note. Users can add, edit, and delete entries.
+- **Manual entry:** Amount (integer minor units, no floating-point math), title, date, optional category, optional beneficiary/payee, and optional note. Users can add, edit, and delete entries.
 - **Monthly calendar view:** Monday-first calendar grid with month navigation, monthly total summary, and each day's total displayed on the calendar cell.
 - **Daily view:** Selecting a day shows that day's expense list and daily total.
 - **Invariant:** The monthly total always equals the sum of all daily totals in that month.
@@ -34,11 +34,10 @@ Users split individual bills or collections of bills ("trips") and track direct 
 
 ### Model
 
-- **Unified trip model:** A trip is a named collection of bills and participants. A standalone split bill is represented as a 1-bill trip so calculation and settlement logic exist in one place (per AD-08 in [SAD](./SAD.md)).
-- **Bill entry:** Title, integer amount, date, one payer, and split mode:
-  - Equal across all trip participants
-  - Equal across a selected subset of participants
-  - Exact amounts per participant (validated so shares sum exactly to the bill total)
+- **Unified trip model:** A trip is a named collection of tickets (bills) and participants. A standalone split bill is represented as a 1-ticket trip (`kind = 'SINGLE'`) so calculation and settlement logic exist in one place (per AD-08 in [SAD](../SAD.md)).
+- **Ticket entry:** Title, integer amount, date, one payer, optional vendor/beneficiary, and `payees` (`[{ member_id, ideal_minor }]` summing exactly to `amount_minor`, supporting equal, subset, and per-member custom splits).
+- **Tech stack:** Strict TypeScript across both workspaces (NestJS in `backend/`, Expo React Native in `frontend/`, Bun workspaces), PostgreSQL, hosted on Azure App Service + Azure Database for PostgreSQL Flexible Server.
+- **Schema and API:** Implemented on 4 PostgreSQL tables (`users`, `trips`, `trip_members`, `expenses` with `entry_type IN ('EXPENSE', 'REPAYMENT')` and `payees jsonb`) and `/v1` REST contracts. See [Database](./database.md) and [API](./api.md).
 
 ### Delta and Exact Arithmetic
 
@@ -80,4 +79,4 @@ Deferred beyond `0.1.0`:
 
 1. **Auth and collaboration:** Single-user logging (friends added by name, one-tap repayment recording, no login/invites) versus multi-user shared trips (accounts, invites, and two-step debtor-reports / creditor-confirms repayment flow).
 2. **Personal versus trip boundary:** Keep personal expense history and trip bills separate in `0.1.0`, or automatically reflect the user's own share from trip bills in personal history.
-3. **Locale and currency:** VND integer units only versus multi-currency; Vietnamese UI (per [SRS](./SRS.md)) versus English UI.
+3. **Locale and currency:** VND integer units only versus multi-currency; Vietnamese UI (per [SRS](../SRS.md)) versus English UI.
