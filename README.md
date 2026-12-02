@@ -1,11 +1,28 @@
 # MonPoche
 
-Bun monorepo with a NestJS backend and an Expo React Native mobile app.
+Personal and group expense-tracking mobile app for Vietnamese users (VND), built
+in a friendly sticker-journal style (referenced as *Dán* in earlier design docs).
+
+MonPoche records expenses, calculates splits, and generates VietQR transfer
+details. It does not hold money or execute bank transfers.
+
+## Scope
+
+- **First release (v1):** Trip expense splitting (`F05`) and quick Vietnamese text
+  entry (`F02`, such as `35k` or `4tr5`) — create trips, log and split expenses
+  (including offline queueing), review and lock trips, settle debts with exact
+  integer arithmetic, confirm repayments in two steps, and share a read-only web
+  summary for members without the app.
+- **Planned later:** Personal sticker journal and calendar, group funds, shared
+  wallets, budgets, statistics, and recaps.
+
+See [SRS](./docs/SRS.md), [SAD](./docs/SAD.md), and
+[design references](./docs/design/README.md) for full details.
 
 ## Structure
 
 - `backend/`: NestJS API.
-- `frontend/`: Expo mobile app.
+- `frontend/`: Expo React Native mobile app.
 - `docs/`: Requirements, architecture, and design references.
 
 ## Start
